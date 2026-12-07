@@ -42,3 +42,17 @@
 
 ## Release gate
 Do not connect live forms, accounts, analytics, payments or a backend until privacy, security, legal and operational requirements are agreed and reviewed. See [FRONTEND_AUDIT.md](FRONTEND_AUDIT.md).
+
+
+## Shared navigation and admin responsive pass — 7 December 2026
+- [x] Add accessible mobile menu toggle to storefront and Creator Circle.
+- [x] Close mobile navigation after selecting a link, on Escape, outside click and desktop resize.
+- [x] Expose menu state with aria-expanded and aria-controls.
+- [x] Mark active in-page navigation links.
+- [x] Improve admin tabs, tables, form layout and touch target sizing on narrow screens.
+- [ ] Verify navigation on 360px, 390–430px, 768px, 1024px and 1440px viewports.
+- [ ] Run keyboard-only and screen-reader checks.
+- [ ] Run manual functional smoke tests for storefront, Creator Circle and admin.
+- [ ] Verify PWA cache refresh and offline behaviour on installed devices.
+
+Source-level changes are implemented; unchecked items remain unverified and must not be reported as passed.
