@@ -1305,6 +1305,34 @@ footer{margin-top:clamp(38px,5vw,72px)}
  .cat-text b{font-size:17px}
 }
 
+
+/* Editorial storefront layer — keeps the current marketplace interactions intact */
+.qc-editorial-feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);min-height:clamp(390px,43vw,620px);margin:clamp(28px,4vw,58px) 0;background:#1c301f;overflow:hidden;color:#f7f6f0}
+.qcef-image{min-height:100%;background:linear-gradient(180deg,#152d1c08,#152d1c24),url("https://images.unsplash.com/photo-1605000797499-95a51c5269ae?auto=format&fit=crop&w=1600&q=88") center/cover no-repeat;position:relative}
+.qcef-image:after{content:"";position:absolute;inset:18px;border:1px solid #ffffff70;pointer-events:none}
+.qcef-copy{padding:clamp(32px,5vw,78px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;background:radial-gradient(ellipse at 100% 0%,#d9a43b18,transparent 45%),#1c301f}
+.qcef-copy:after{content:"✳";position:absolute;right:7%;bottom:3%;font-size:clamp(100px,16vw,220px);line-height:1;color:#ffffff08;pointer-events:none}
+.qcef-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#d9a43b;font-weight:850}
+.qcef-index{font-size:9px;letter-spacing:.16em;color:#b9c5b7;margin:30px 0 8px}
+.qcef-copy h2{font:500 clamp(36px,4.4vw,64px)/1.02 Georgia,serif;letter-spacing:-.05em;margin:0;color:#fffdf5;position:relative;z-index:1}
+.qcef-copy h2 em{color:#d9a43b;font-weight:500}
+.qcef-copy>p:not(.qcef-index){max-width:430px;color:#d4dfd1;font-size:13px;line-height:1.9;margin:20px 0 25px;position:relative;z-index:1}
+.qcef-link{display:inline-flex;gap:24px;align-items:center;padding:13px 0;border-bottom:1px solid #d9a43b;color:#f8edcf;font-size:12px;font-weight:800;position:relative;z-index:1}
+.qcef-link span{font-size:18px;transition:transform .2s}.qcef-link:hover span{transform:translate(4px,-3px)}
+.qcef-footnote{font-size:9px;line-height:1.6;color:#9eae9d;margin-top:32px;max-width:340px;position:relative;z-index:1}
+.qc-hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0;min-height:clamp(430px,49vw,680px);margin:0 0 28px}
+.qc-hero-copy{border-radius:0;padding:clamp(32px,6vw,100px);display:flex;flex-direction:column;justify-content:center}
+.qc-hero h1{font-size:clamp(48px,6.2vw,88px);line-height:.98;max-width:720px}
+.qc-hero p{font-size:14px;max-width:520px}
+.qc-hero-art{border-radius:0;min-height:100%;box-shadow:none}
+.qc-hero-art img{transition:transform 1.2s ease}.qc-hero-art:hover img{transform:scale(1.035)}
+.qc-categories{gap:14px}.qc-cat{border-radius:4px 4px 16px 16px;padding:16px 10px 15px;min-height:155px}
+.qc-cat-art{width:68px;height:68px;border-radius:50%;background:#edf2e9;font-size:30px}
+.qc-promo{border-radius:0;padding:22px clamp(22px,4vw,58px);background:#e9eee2}
+.qc-story{border-radius:0;min-height:390px}.qc-story-copy{padding:clamp(30px,5vw,78px)}
+@media(max-width:760px){.qc-editorial-feature{grid-template-columns:1fr;margin:26px 0}.qcef-image{min-height:270px}.qcef-copy{padding:30px 24px 36px}.qcef-index{margin-top:22px}.qc-hero{grid-template-columns:1fr;min-height:0}.qc-hero-copy{padding:42px 24px}.qc-hero-art{min-height:320px}.qc-hero h1{font-size:clamp(44px,11vw,68px)}.qc-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.qc-cat{min-height:132px}.qc-cat-art{width:54px;height:54px;font-size:25px}}
+@media(max-width:420px){.qc-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.qcef-image{min-height:225px}}
+@media(prefers-reduced-motion:reduce){.qc-hero-art img,.qcef-link span{transition:none}}
 </style>
 </head>
 <body>
@@ -1340,6 +1368,17 @@ footer{margin-top:clamp(38px,5vw,72px)}
 <button class="qc-cat" data-filter="Craft"><span class="qc-cat-art">🎋</span><strong>Craft & decor</strong><small>Maker-led categories</small></button>
 <button class="qc-cat" data-filter="All"><span class="qc-cat-art">✳</span><strong>Explore all</strong><small>All sample categories</small></button>
 </div></section>
+<section class="qc-editorial-feature" aria-label="Triprasa editorial collection">
+  <div class="qcef-image" role="img" aria-label="Illustrative photograph of regional produce and craft"></div>
+  <div class="qcef-copy">
+    <span class="qcef-kicker">A closer look at local life · Tripura</span>
+    <p class="qcef-index">01 / THE LOCAL EDIT</p>
+    <h2>Small details.<br><em>Stories worth sharing.</em></h2>
+    <p>From the things we grow to the things we make, discover the character and creativity behind a place—one collection at a time.</p>
+    <a href="#collection" class="qcef-link">Explore the collection <span aria-hidden="true">↗</span></a>
+    <span class="qcef-footnote">Editorial imagery is illustrative. Local maker stories will be featured with permission.</span>
+  </div>
+</section>
 <div class="qc-promo"><div><strong>Local stories, one easy basket.</strong><span>Discover sample categories from Tripura's makers and producers.</span></div><span class="qc-promo-tag">TRIPURA FIRST</span></div>
 <section class="qc-section qc-shop" id="collection"><div class="discovery"><div class="section-head"><div><div class="eyebrow">THE TRIPRASA MARKETPLACE</div><h2>Find something local.</h2><p class="muted">Browse category previews. Verified sellers, prices, live inventory and delivery options will appear only when those systems are connected.</p></div><a class="textlink" href="#makers">Sell with us ↗</a></div>
 <div class="pills" aria-label="Filter sample products"><button class="pill active" data-filter="All">All</button><button class="pill" data-filter="Food">Fresh & pantry</button><button class="pill" data-filter="Home">Home essentials</button><button class="pill" data-filter="Textiles">Handloom</button><button class="pill" data-filter="Craft">Craft & decor</button></div>
