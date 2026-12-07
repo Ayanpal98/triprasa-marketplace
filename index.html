@@ -58,7 +58,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="/favicon.svg">
-<title>Triprasa — Stories made tangible</title>
+<title>Triprasa | Discover Local Products, Makers & Everyday Essentials</title>
 <style>
 :root{--forest:#183d2c;--forest2:#28563c;--leaf:#6f8a57;--gold:#d8b36c;--clay:#c86b4d;--cream:#faf7ef;--paper:#fffdf8;--ink:#202a22;--muted:#70776d;--line:#e7e0d2;--sage:#e9eee2;--rose:#f4e4da;--shadow:0 18px 55px #253a2610}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,92%);margin:auto}.skip{position:absolute;top:-60px;left:12px;background:white;padding:12px;z-index:90}.skip:focus{top:12px}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -1186,6 +1186,45 @@ footer{margin-top:38px;background:#142b1e}
  .qc-story-art{min-height:160px}
 }
 
+
+/* Triprasa 2.0 — premium SaaS-style commerce interface */
+:root{--triprasa-forest:#173f2d;--triprasa-forest-deep:#102f22;--triprasa-sage:#e9efe5;--triprasa-amber:#d9ad60;--triprasa-ink:#1d2c22;--triprasa-muted:#748075;--triprasa-border:#e5e9df;--triprasa-surface:#fff;--triprasa-canvas:#f5f7f2}
+body{background:var(--triprasa-canvas);color:var(--triprasa-ink)}
+.announcement{background:var(--triprasa-forest-deep);letter-spacing:.13em}
+header{position:sticky;top:0;z-index:40;background:#fbfcf8ed;border-bottom:1px solid var(--triprasa-border);box-shadow:0 5px 24px #183d2c08}
+.nav{min-height:74px}.brand{letter-spacing:.12em;font-size:18px}.logo{border-radius:13px;background:var(--triprasa-forest);box-shadow:0 5px 14px #173f2d22}
+.navlinks a{font-weight:650;color:#59665b}.navlinks a:hover{color:var(--triprasa-forest)}
+.navtools .iconbtn{border-radius:13px;background:#fff;border-color:var(--triprasa-border)}.navtools .btn{border-radius:12px}
+.qc-top{position:relative;z-index:12;background:#fff;border-bottom:1px solid var(--triprasa-border);padding:13px 0}
+.qc-top-inner{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(280px,1.5fr) auto;align-items:center;gap:20px}
+.qc-location{padding-right:18px;border-right:1px solid var(--triprasa-border)}
+.qc-search{min-height:48px;border:1px solid var(--triprasa-border);border-radius:13px;background:#f8faf6}
+.qc-search input{font-size:13px}.qc-support{font:600 11px Inter,system-ui,sans-serif;color:#778477;white-space:nowrap}
+.marketplace-overview{display:grid;grid-template-columns:1.35fr repeat(3,1fr);align-items:stretch;gap:10px;margin-top:22px;margin-bottom:8px}
+.overview-intro,.overview-item{min-height:82px;padding:15px 17px;border:1px solid var(--triprasa-border);border-radius:15px;background:#fff;display:flex;justify-content:center}
+.overview-intro{flex-direction:column;gap:4px;background:linear-gradient(130deg,#edf3e9,#f9f8f1)}
+.overview-eyebrow{font-size:8px;font-weight:850;letter-spacing:.16em;color:#8b7652}
+.overview-intro strong{font:500 19px/1.15 Georgia,serif;color:var(--triprasa-forest)}
+.overview-intro small,.overview-item small{font-size:9px;color:#7b867a;line-height:1.4}
+.overview-item{align-items:center;gap:11px}.overview-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:11px;background:#edf3e9;color:var(--triprasa-forest);font-size:19px}
+.overview-item b{display:block;font-size:11px;color:#2c4132;margin-bottom:4px}
+.qc-hero{margin-top:18px;gap:13px}.qc-hero-copy{border:1px solid #e3e9dd;border-radius:20px 7px 20px 7px;box-shadow:0 12px 35px #183d2c07}
+.qc-hero h1{font-size:clamp(43px,5.1vw,68px);letter-spacing:-.06em}.qc-hero-art{border-radius:7px 20px 7px 20px;box-shadow:none}
+.qc-section-head h2,.qc-shop .section-head h2{font-family:Inter,system-ui,sans-serif;font-size:clamp(23px,2.8vw,31px);font-weight:750;letter-spacing:-.045em;color:#24392b}
+.qc-cat{border-radius:15px;min-height:135px;transition:transform .2s,border-color .2s,box-shadow .2s}.qc-cat:hover{transform:translateY(-3px)}
+.qc-shop{border-radius:20px;border-color:var(--triprasa-border);box-shadow:0 10px 35px #183d2c06}
+.qc-shop .section-head{align-items:center}.qc-shop .section-head h2{font-size:clamp(24px,3vw,34px)}
+.qc-shop .product{border-radius:16px;overflow:hidden;box-shadow:0 3px 14px #183d2c06}
+.qc-shop .product:hover{transform:translateY(-4px);box-shadow:0 14px 30px #183d2c12}
+.qc-shop .product-info{padding:15px}.qc-shop .product h3{font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:-.02em}
+.qc-shop .product-bottom{align-items:center}.qc-shop .add{font-size:10px;font-weight:800;letter-spacing:.03em}
+.qc-trust-card{border-radius:15px}.qc-story{border-radius:20px;overflow:hidden}.qc-maker{border-radius:20px}
+footer{border-top:1px solid #ffffff14}.qc-bottom-cart{box-shadow:0 12px 40px #102f2240}
+@media(max-width:900px){.marketplace-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-intro{grid-column:1/-1;min-height:70px}.qc-top-inner{grid-template-columns:minmax(160px,.7fr) minmax(220px,1.3fr)}.qc-support{display:none}}
+@media(max-width:650px){.nav{min-height:62px}.brand{font-size:16px}.qc-top-inner{grid-template-columns:minmax(0,1fr);gap:9px}.qc-location{border:0;padding:0}.qc-search{min-height:45px}.marketplace-overview{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.overview-intro{grid-column:1/-1;min-height:72px}.overview-item{min-height:70px;padding:10px;gap:8px}.overview-icon{width:32px;height:32px;flex-basis:32px;font-size:16px}.overview-item b{font-size:10px}.overview-item small{font-size:8px}.qc-hero{margin-top:13px}.qc-shop{border-radius:15px}.qc-shop .product-info{padding:10px}}
+@media(max-width:360px){.marketplace-overview{grid-template-columns:1fr}.overview-intro{grid-column:auto}.overview-item{min-height:60px}}
+@media(prefers-reduced-motion:reduce){.qc-cat,.qc-shop .product{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1201,6 +1240,12 @@ footer{margin-top:38px;background:#142b1e}
 <label class="qc-search"><span>⌕</span><input type="search" id="searchInput" placeholder="Search products, crafts, pantry…" aria-label="Search products"></label>
 <div class="qc-support">Local discovery, made easy</div>
 </div></section>
+<section class="marketplace-overview wrap" aria-label="Marketplace highlights">
+<div class="overview-intro"><span class="overview-eyebrow">THE TRIPRASA MARKETPLACE</span><strong>One place to discover more.</strong><small>Explore local categories, maker stories and everyday finds.</small></div>
+<div class="overview-item"><span class="overview-icon">⌕</span><div><b>Discover</b><small>Browse by category and interest</small></div></div>
+<div class="overview-item"><span class="overview-icon">◇</span><div><b>Explore makers</b><small>Find stories behind local products</small></div></div>
+<div class="overview-item"><span class="overview-icon">♡</span><div><b>Save favourites</b><small>Keep a personal wishlist on this device</small></div></div>
+</section>
 <main id="main" class="qc-main"><div class="wrap">
 <section class="qc-hero">
 <div class="qc-hero-copy"><div class="qc-kicker">Discover more from Tripura</div><h1>Everyday finds.<br><em>Rooted in place.</em></h1><p>Explore local produce, pantry favourites, handloom, home essentials and independent makers—all in one simple shopping experience.</p><div class="qc-hero-actions"><a class="btn" href="#collection">Start exploring ↓</a><a class="btn outline" href="#makers">Become a seller</a></div></div>
