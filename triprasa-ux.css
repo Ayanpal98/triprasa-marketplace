@@ -49,3 +49,15 @@
 .skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fffdf8;color:#183d2c;padding:10px 14px;border-radius:8px}
 .skip-link:focus{top:12px}
 .tabs [role="tab"]:focus-visible{outline:3px solid var(--gold,#d9a43b);outline-offset:3px}
+
+/* Accessible area selector */
+.area-dialog{width:min(480px,calc(100% - 28px));max-width:none;border:1px solid var(--line,#e7e0d2);border-radius:22px;padding:24px;background:var(--paper,#fffdf8);color:var(--ink,#202a22);box-shadow:0 24px 70px #10201635}
+.area-dialog::backdrop{background:#14251dcc;backdrop-filter:blur(3px)}
+.area-dialog .modal-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.area-dialog h2{font:500 26px/1.15 Georgia,serif;margin:0;color:var(--forest,#183d2c)}
+.area-dialog p{font-size:13px;line-height:1.65;margin:14px 0 18px}
+.area-dialog .field{display:grid;gap:7px;font-size:12px;font-weight:750}
+.area-dialog input{width:100%;min-height:48px;border:1px solid var(--line,#e7e0d2);border-radius:12px;padding:12px;background:#fff;color:var(--ink,#202a22)}
+.area-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.area-dialog-actions .btn{min-height:44px}
+@media(max-width:460px){.area-dialog{padding:19px}.area-dialog-actions{display:grid;grid-template-columns:1fr 1fr}}
