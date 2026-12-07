@@ -1333,6 +1333,33 @@ footer{margin-top:clamp(38px,5vw,72px)}
 @media(max-width:760px){.qc-editorial-feature{grid-template-columns:1fr;margin:26px 0}.qcef-image{min-height:270px}.qcef-copy{padding:30px 24px 36px}.qcef-index{margin-top:22px}.qc-hero{grid-template-columns:1fr;min-height:0}.qc-hero-copy{padding:42px 24px}.qc-hero-art{min-height:320px}.qc-hero h1{font-size:clamp(44px,11vw,68px)}.qc-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.qc-cat{min-height:132px}.qc-cat-art{width:54px;height:54px;font-size:25px}}
 @media(max-width:420px){.qc-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.qcef-image{min-height:225px}}
 @media(prefers-reduced-motion:reduce){.qc-hero-art img,.qcef-link span{transition:none}}
+
+
+/* Navigation accessibility and small-screen journey repair */
+.nav-toggle{display:none;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border:1px solid var(--line,#ddd5c4);border-radius:999px;background:var(--paper,#fffdf7);color:var(--forest,#183d2c);font:700 12px/1 system-ui,sans-serif;cursor:pointer}
+.nav-toggle-icon{font-size:16px;line-height:1}
+.nav-toggle:focus-visible{outline:3px solid var(--gold,#d8b36c);outline-offset:3px}
+@media(max-width:650px){
+ .nav{position:relative;flex-wrap:wrap;align-items:center;gap:9px}
+ .nav-toggle{display:inline-flex;order:2;margin-left:auto;flex:0 0 auto}
+ .navtools,.nav>.btn{order:3}
+ .navlinks{display:none!important;order:4;flex:1 0 100%;width:100%;max-width:100%;padding:12px 0 5px;border-top:1px solid var(--line,#ddd5c4);white-space:normal;overflow:visible;flex-wrap:wrap;gap:8px 16px;justify-content:flex-start}
+ .nav.menu-open .navlinks{display:flex!important}
+ .navlinks a{display:inline-flex;align-items:center;min-height:40px;padding:7px 2px;font-size:12px!important}
+ .navtools{margin-left:0}
+}
+@media(max-width:390px){
+ .nav-toggle{min-height:40px;padding:8px 11px}
+ .nav.menu-open .navlinks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+ .nav.menu-open .navlinks a{padding:9px 4px;border-bottom:1px solid var(--line,#ddd5c4)}
+}
+
+/* Empty results are a recovery point, not a dead end */
+.empty-state{display:flex;min-height:260px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px 20px;text-align:center;border:1px dashed var(--line,#ddd5c4);border-radius:20px;background:var(--paper,#fffdf7)}
+.empty-state .empty-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sage,#e9eee2);color:var(--forest,#183d2c);font-size:27px}
+.empty-state h3{margin:4px 0 0;color:var(--forest,#183d2c);font:500 25px/1.2 Georgia,serif}
+.empty-state p{max-width:420px;margin:0 0 6px;color:var(--muted,#697368);font-size:13px}
+.empty-link{color:var(--forest,#183d2c);font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1340,7 +1367,8 @@ footer{margin-top:clamp(38px,5vw,72px)}
 <div class="announcement">Tripura-rooted discoveries · A community-first marketplace preview</div>
 <header><div class="wrap nav">
 <a class="brand" href="#" aria-label="Triprasa home"><span class="logo" aria-hidden="true"><svg class="triprasa-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5C15 12 9 19 9 27a15 15 0 0 0 30 0C39 19 33 12 24 5Z" fill="currentColor"/><path d="M15 31c7-1 13-7 18-16M15 31c4 1 8 0 11-3" fill="none" stroke="#D9A43B" stroke-width="2.4" stroke-linecap="round"/><path d="M24 14v22" stroke="#D9A43B" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>TRIPRASA</span></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="#categories">Categories</a><a href="#collection">Shop</a><a href="#story">Our approach</a><a href="#makers">For sellers</a><a href="creators.html">Creator Circle</a></nav>
+<button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav"><span class="nav-toggle-icon" aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
+<nav class="navlinks" id="primaryNav" aria-label="Main navigation"><a href="#categories">Categories</a><a href="#collection">Shop</a><a href="#story">Our approach</a><a href="#makers">For sellers</a><a href="creators.html">Creator Circle</a></nav>
 <div class="navtools"><button class="btn small outline" id="pwaInstall" type="button" hidden>Install app</button><button class="iconbtn" id="wishlistJump" aria-label="Show saved sample items">♡</button><button class="iconbtn" id="openCart" aria-label="Open demo basket">🛒<span class="count" id="cartCount">0</span></button><button class="btn small" id="openMaker">Sell on Triprasa ↗</button></div>
 </div></header>
 <section class="qc-top"><div class="wrap qc-top-inner">
@@ -1431,7 +1459,7 @@ function render(){
   const id=Number(x.id),name=safe(x.name),category=safe(x.category),desc=safe(x.desc),maker=safe(x.maker),tag=safe(x.tag),visual=/^v[1-8]$/.test(x.visual)?x.visual:"";
   const wished=state.wishes.has(id);
   return '<article class="product"><div class="product-visual '+visual+'"><span class="product-tag">'+tag+'</span><span class="visual-disclosure">Illustrative image</span><button class="wish '+(wished?"loved":"")+'" data-wish="'+id+'" aria-label="'+(wished?"Remove "+name+" from":"Save "+name+" to")+' wishlist" aria-pressed="'+wished+'">'+(wished?"♥":"♡")+'</button><span class="emoji" aria-hidden="true"></span><button class="quick-view" data-detail="'+id+'">View details ↗</button></div><div class="product-info"><div class="maker">'+maker+' · '+category+'</div><h3><button class="product-title" data-detail="'+id+'">'+name+'</button></h3><p class="product-desc">'+desc+'</p><div class="product-bottom"><span class="price">Price & stock pending <small>seller setup required</small></span><button class="add" data-add="'+id+'" aria-label="Add '+name+' to demo basket">ADD</button></div></div></article>';
- }).join(""):'<div class="empty">Nothing on this shelf just yet. Try another search or explore everything.</div>';
+ }).join(""):'<div class="empty empty-state"><span class="empty-icon" aria-hidden="true">⌕</span><h3>No matching items found</h3><p>Try a different keyword or remove your filters to see the full sample collection.</p><button class="btn outline" type="button" data-clear-filters>Clear search & filters</button><a class="empty-link" href="#categories">Browse categories</a></div>';
  document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===state.category));
  const basketCount=Object.values(state.basket).reduce((a,b)=>a+b,0);$("cartCount").textContent=basketCount;const mobileCount=$("mobileCartCount");if(mobileCount)mobileCount.textContent=basketCount+" item"+(basketCount===1?"":"s");
  renderCart();
@@ -1457,7 +1485,7 @@ function openProductDetail(id){
  $("productDetailContent").innerHTML='<div class="detail-layout"><div class="detail-art '+(/^[v][1-8]$/.test(x.visual)?x.visual:"")+'"><span class="visual-disclosure">Illustrative image · sample listing</span><span class="emoji" aria-hidden="true"></span></div><div class="detail-copy"><div class="maker">'+maker+' · '+category+'</div><h2 id="detailTitle">'+name+'</h2><p>'+desc+'</p><div class="detail-price">Listing pending <span style="font-size:11px;font-weight:500;color:var(--muted)">seller verification required</span></div><div class="detail-meta"><div><small>Category</small><b>'+category+'</b></div><div><small>Listing status</small><b>Illustrative sample</b></div><div><small>Maker details</small><b>Not verified</b></div><div><small>Availability</small><b>Not for sale</b></div></div><div class="detail-actions"><button class="btn" data-detail-wish="'+Number(x.id)+'">'+(state.wishes.has(x.id)?"♥ Saved to wishlist":"♡ Save sample")+'</button><button class="btn outline" id="detailClose">Close preview</button></div></div></div>';
  modal.classList.add("open");lockPageScroll();$("closeProduct").focus();
 }
-products.addEventListener("click",e=>{const detail=e.target.closest("[data-detail]");if(detail){openProductDetail(detail.dataset.detail);return}const add=e.target.closest("[data-add]"),wish=e.target.closest("[data-wish]");if(add){const id=Number(add.dataset.add);state.basket[id]=(state.basket[id]||0)+1;render();notify("Added to your demo basket •")}if(wish){const id=Number(wish.dataset.wish);state.wishes.has(id)?state.wishes.delete(id):state.wishes.add(id);render();notify(state.wishes.has(id)?"Saved to your sample wishlist ♡":"Removed from your sample wishlist")}});$("cartLines").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const id=Number(b.dataset.qty);state.basket[id]=(state.basket[id]||0)+Number(b.dataset.change);if(state.basket[id]<=0)delete state.basket[id];render()});
+products.addEventListener("click",e=>{if(e.target.closest("[data-clear-filters]")){state.search="";state.category="All";state.wishlistOnly=false;$("searchInput").value="";if($("searchInputMirror"))$("searchInputMirror").value="";render();$("collection").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});return}const detail=e.target.closest("[data-detail]");if(detail){openProductDetail(detail.dataset.detail);return}const add=e.target.closest("[data-add]"),wish=e.target.closest("[data-wish]");if(add){const id=Number(add.dataset.add);state.basket[id]=(state.basket[id]||0)+1;render();notify("Added to your demo basket •")}if(wish){const id=Number(wish.dataset.wish);state.wishes.has(id)?state.wishes.delete(id):state.wishes.add(id);render();notify(state.wishes.has(id)?"Saved to your sample wishlist ♡":"Removed from your sample wishlist")}});$("cartLines").addEventListener("click",e=>{const b=e.target.closest("[data-qty]");if(!b)return;const id=Number(b.dataset.qty);state.basket[id]=(state.basket[id]||0)+Number(b.dataset.change);if(state.basket[id]<=0)delete state.basket[id];render()});
 document.querySelectorAll("[data-filter],.category").forEach(b=>b.addEventListener("click",()=>{state.category=b.dataset.filter||b.dataset.category;$("searchInput").value=state.search;render();$("collection").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}));
 $("searchInput").addEventListener("input",e=>{state.search=e.target.value;const mirror=$("searchInputMirror");if(mirror)mirror.value=state.search;render()});$("searchInputMirror").addEventListener("input",e=>{state.search=e.target.value;$("searchInput").value=state.search;render()});$("sortSelect").addEventListener("change",e=>{state.sort=e.target.value;render()});$("openCart").addEventListener("click",openCart);$("closeCart").addEventListener("click",closeCart);overlay.addEventListener("click",closeCart);$("demoCheckout").addEventListener("click",saveDemoOrder);$("openMaker").addEventListener("click",openMaker);$("openMaker2").addEventListener("click",openMaker);$("closeMaker").addEventListener("click",closeMaker);modal.addEventListener("click",e=>{if(e.target===modal)closeMaker()});const productModal=$("productModal");$("closeProduct").addEventListener("click",closeProductPreview);productModal.addEventListener("click",e=>{if(e.target===productModal)closeProductPreview()});$("productDetailContent").addEventListener("click",e=>{if(e.target.closest("#detailClose"))closeProductPreview();const save=e.target.closest("[data-detail-wish]");if(save){const id=Number(save.dataset.detailWish);state.wishes.has(id)?state.wishes.delete(id):state.wishes.add(id);render();openProductDetail(id);notify(state.wishes.has(id)?"Saved to your sample wishlist ♡":"Removed from your sample wishlist")}});$("makerForm").addEventListener("submit",async e=>{e.preventDefault();const form=e.currentTarget;const data={name:form.elements.name.value.trim(),type:form.elements.type.value,message:form.elements.message.value.trim()};if(!data.name||!data.type){notify("Please add your name and choose a category.");return}try{await saveMakerApplication(data);closeMaker();form.reset();notify("Interest saved locally on this browser. No data was sent.")}catch(error){console.warn("Maker interest save failed",error);notify("Could not save locally. Please try again.")}});$("wishlistJump").addEventListener("click",()=>{state.wishlistOnly=!state.wishlistOnly;state.category="All";document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter==="All"));$("collection").scrollIntoView({behavior:"smooth"});render();notify(state.wishlistOnly?"Showing your saved sample items":"Showing the full sample shelf")});document.addEventListener("keydown",e=>{
  const activeDialog=drawer.classList.contains("open")?drawer:modal.classList.contains("open")?modal:productModal.classList.contains("open")?productModal:null;
@@ -1473,6 +1501,19 @@ areaDisplay.title="Choose your shopping area";
 areaDisplay.addEventListener("click",()=>{const value=prompt("Enter your city or neighbourhood (do not enter a full address):",savedArea);if(value&&value.trim()){const clean=value.trim().slice(0,70);areaDisplay.textContent=clean;areaNote.textContent="Saved on this device · serviceability not checked";try{localStorage.setItem("triprasa-shopping-area",clean)}catch(_){}}});
 // Graceful image fallback for the editorial hero when a remote image is unavailable.
 document.addEventListener("error",event=>{const img=event.target;if(!(img instanceof HTMLImageElement)||!img.closest(".qc-hero-art"))return;const frame=img.closest(".qc-hero-art");img.hidden=true;frame.classList.add("image-fallback");frame.setAttribute("role","img");frame.setAttribute("aria-label","Triprasa local discovery artwork");},{capture:true});
+
+// Accessible compact navigation: works on touch, keyboard and narrow screens.
+const navToggle=document.getElementById("navToggle");
+const primaryNav=document.getElementById("primaryNav");
+if(navToggle&&primaryNav){
+ const navShell=navToggle.closest(".nav");
+ const setNavOpen=open=>{navShell.classList.toggle("menu-open",open);navToggle.setAttribute("aria-expanded",String(open));navToggle.querySelector(".nav-toggle-label").textContent=open?"Close":"Menu";navToggle.querySelector(".nav-toggle-icon").textContent=open?"×":"☰";};
+ navToggle.addEventListener("click",()=>setNavOpen(navToggle.getAttribute("aria-expanded")!=="true"));
+ primaryNav.addEventListener("click",event=>{if(event.target.closest("a"))setNavOpen(false)});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&navToggle.getAttribute("aria-expanded")==="true"){setNavOpen(false);navToggle.focus()}});
+ window.addEventListener("resize",()=>{if(window.innerWidth>650)setNavOpen(false)});
+}
+
 initialiseLocalDB();render();
 
 function updateLiveTime(){
