@@ -69,3 +69,18 @@ No real seller/product data, prices, inventory, serviceability, delivery capacit
 - Replaced the story section's emoji illustration with a lightweight CSS textile-inspired geometric motif and caption; no new product photography or seller claims were introduced.
 - Kept existing remote image sources and existing content/data unchanged. No new real product images were available in the repository; seller-provided, permission-cleared photography is still required before authentic listing imagery can replace these illustrative assets.
 - No backend, Supabase, payment, inventory, fulfilment, seller or order functionality was added or changed. Visual changes are source-level; real-device/browser and screen-reader QA remain outstanding.
+
+
+## Full-site navigation and responsive UX pass — 7 December 2026
+
+Reviewed the storefront, Creator Circle and local admin surfaces. Applied a shared frontend-only navigation refinement:
+- Added an accessible mobile Menu/Close control to the storefront and Creator Circle navigation. It exposes the existing links in a touch-friendly dropdown, closes after navigation, closes on Escape/outside click, and reports expanded state to assistive technology.
+- Added current-section indication for in-page navigation links and a consistent visible keyboard focus treatment.
+- Improved admin workspace small-screen handling: horizontally scrollable tabs and data tables, more usable tap targets, and a single-column product form on narrow screens.
+- Kept all existing browser-local data flows and demo disclosures unchanged. No backend, authentication, seller account, checkout, payment or fulfilment capability was added.
+
+### Remaining validation (not marked passed)
+- Real-device and browser smoke tests at 360px, 390–430px, 768px, 1024px and 1440px.
+- Keyboard and screen-reader review of all dialogs, menus, forms and product interactions.
+- Visual regression, network/image fallback, performance and PWA/offline tests.
+- Manual checks of search/filter/sort, basket/wishlist persistence, local seller-interest submission and admin catalogue edits.

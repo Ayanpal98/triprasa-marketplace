@@ -1,0 +1,40 @@
+/* Triprasa frontend UX audit pass — shared navigation and responsive polish */
+:root{--ux-focus:#d9a43b}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--ux-focus)!important;outline-offset:3px!important}
+.skip:focus,.skip-link:focus{z-index:1000}
+.nav{position:relative}
+.mobile-menu-toggle{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line,#e7e0d2);border-radius:999px;background:var(--paper,#fffdf8);color:var(--forest,#183d2c);font-size:12px;font-weight:800}
+.mobile-menu-toggle .menu-glyph{font-size:17px;line-height:1}
+.navlinks a[aria-current="location"],.navlinks a[aria-current="page"]{color:var(--clay,#c86b4d);font-weight:800}
+@media(max-width:760px){
+ .mobile-menu-toggle{display:inline-flex;order:2;flex:0 0 auto}
+ .navlinks{display:none!important;position:absolute!important;top:calc(100% + 8px);left:0;right:0;z-index:50;order:5!important;width:100%!important;max-width:none!important;max-height:min(70vh,420px);overflow:auto!important;overscroll-behavior:contain;white-space:normal!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:8px!important;border:1px solid var(--line,#e7e0d2)!important;border-radius:16px;background:var(--paper,#fffdf8)!important;box-shadow:0 18px 45px #10201624}
+ .navlinks.is-open{display:flex!important}
+ .navlinks a{display:flex!important;align-items:center;min-height:48px!important;padding:12px 14px!important;border-bottom:1px solid var(--line,#e7e0d2);font-size:13px!important}
+ .navlinks a:last-child{border-bottom:0}
+ .navtools{order:3;margin-left:auto;gap:6px}
+ .nav>.btn{order:3}
+ .nav{gap:8px!important}
+ .site-header,.nav,header{overflow:visible}
+}
+@media(max-width:420px){
+ .mobile-menu-toggle{padding:0 11px;font-size:11px}
+ .navtools .btn{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.mobile-menu-toggle{transition:none!important}}
+/* Admin workspace: retain table data while making controls easier to reach on phones */
+.tabs{overflow-x:auto;flex-wrap:nowrap!important;padding:2px 1px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;min-height:44px}
+.panelhead{flex-wrap:wrap}
+.scroll{max-width:100%;overscroll-behavior-inline:contain}
+.field input,.field select,.field textarea{min-height:44px}
+@media(max-width:560px){
+ .topin{align-items:flex-start;flex-wrap:wrap}
+ .topin>a{min-height:44px;display:inline-flex;align-items:center}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:25px}
+ .panelhead .btn{min-height:42px}
+ .formgrid{grid-template-columns:minmax(0,1fr)!important}
+ .actions .btn{min-height:42px}
+}
