@@ -1,4 +1,4 @@
-const CACHE_NAME = "triprasa-shell-v1";
+const CACHE_NAME = "triprasa-shell-v2";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/favicon.svg", "/icons/triprasa-icon.svg"];
 
 self.addEventListener("install", (event) => {
