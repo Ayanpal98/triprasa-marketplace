@@ -84,3 +84,15 @@ Reviewed the storefront, Creator Circle and local admin surfaces. Applied a shar
 - Keyboard and screen-reader review of all dialogs, menus, forms and product interactions.
 - Visual regression, network/image fallback, performance and PWA/offline tests.
 - Manual checks of search/filter/sort, basket/wishlist persistence, local seller-interest submission and admin catalogue edits.
+
+
+## Shopping flow clarity and basket controls — 7 December 2026
+
+A focused storefront interaction review identified a copy mismatch: the basket action saved a browser-local demo-order record, while the surrounding text said that no order would be placed. Corrected the flow so the action and disclosure agree:
+- Renamed the basket heading to “Demo basket” and the action to “Save demo record”.
+- Clarified that the action creates only a browser-local preview record; it does not create a purchase, collect payment or arrange delivery.
+- Disabled the action while the basket is empty and enabled it when sample items are present.
+- Added polite live announcements to desktop and mobile basket item counts for assistive technology.
+- Bumped the service-worker shell cache to v3 so returning visitors can receive this release rather than retaining the previous shell cache.
+
+Backend and data model remain unchanged. This is a source-level review and repair; manual browser/device, keyboard and screen-reader validation remains outstanding.
