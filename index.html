@@ -1488,7 +1488,7 @@ areaDisplay.addEventListener("click",()=>{areaInput.value=areaDisplay.textConten
 $("closeAreaDialog").addEventListener("click",()=>areaDialog.close());
 $("cancelArea").addEventListener("click",()=>areaDialog.close());
 areaDialog.addEventListener("click",e=>{if(e.target===areaDialog)areaDialog.close()});
-$("areaForm").addEventListener("submit",e=>{e.preventDefault();const clean=areaInput.value.trim().replace(/\\s+/g," ").slice(0,70);if(!clean){areaInput.focus();return}areaDisplay.textContent=clean;try{localStorage.setItem("triprasa-shopping-area",clean);areaNote.textContent="Saved on this device · serviceability not checked"}catch(_){areaNote.textContent="Selected for this visit · not saved"}areaDialog.close()});
+$("areaForm").addEventListener("submit",e=>{e.preventDefault();const clean=areaInput.value.trim().replace(/\s+/g," ").slice(0,70);if(!clean){areaInput.focus();return}areaDisplay.textContent=clean;try{localStorage.setItem("triprasa-shopping-area",clean);areaNote.textContent="Saved on this device · serviceability not checked"}catch(_){areaNote.textContent="Selected for this visit · not saved"}areaDialog.close()});
 // Graceful image fallback for the editorial hero when a remote image is unavailable.
 document.addEventListener("error",event=>{const img=event.target;if(!(img instanceof HTMLImageElement)||!img.closest(".qc-hero-art"))return;const frame=img.closest(".qc-hero-art");img.hidden=true;frame.classList.add("image-fallback");frame.setAttribute("role","img");frame.setAttribute("aria-label","Triprasa local discovery artwork");},{capture:true});
 initialiseLocalDB();render();
