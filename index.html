@@ -1349,6 +1349,14 @@ footer{margin-top:clamp(38px,5vw,72px)}
 <label class="qc-search"><span>⌕</span><input type="search" id="searchInput" placeholder="Search products, crafts, pantry…" aria-label="Search products"></label>
 <div class="qc-support">Local discovery, made easy</div>
 </div></section>
+<dialog class="area-dialog" id="areaDialog" aria-labelledby="areaDialogTitle">
+ <form id="areaForm">
+  <div class="modal-top"><h2 id="areaDialogTitle">Choose your shopping area</h2><button class="close" type="button" id="closeAreaDialog" aria-label="Close area selector">×</button></div>
+  <p class="muted">Enter a city, town or neighbourhood only. Do not enter your full address. Delivery coverage is not checked in this preview.</p>
+  <label class="field"><span>Your area</span><input id="areaInput" name="area" maxlength="70" required autocomplete="address-level2" placeholder="e.g. Agartala"></label>
+  <div class="area-dialog-actions"><button class="btn outline" type="button" id="cancelArea">Cancel</button><button class="btn" type="submit">Save area</button></div>
+ </form>
+</dialog>
 <section class="marketplace-overview wrap" aria-label="Marketplace highlights">
 <div class="overview-intro"><span class="overview-eyebrow">THE TRIPRASA MARKETPLACE</span><strong>One place to discover more.</strong><small>Explore local categories, maker stories and everyday finds.</small></div>
 <div class="overview-item"><span class="overview-icon">⌕</span><div><b>Discover</b><small>Browse by category and interest</small></div></div>
@@ -1475,7 +1483,12 @@ const savedArea=(()=>{try{return localStorage.getItem("triprasa-shopping-area")|
 if(savedArea){areaDisplay.textContent=savedArea;areaNote.textContent="Saved on this device · serviceability not checked"}
 else{areaDisplay.textContent="Choose your area";areaNote.textContent="Delivery availability not connected"}
 areaDisplay.title="Choose your shopping area";
-areaDisplay.addEventListener("click",()=>{const value=prompt("Enter your city or neighbourhood (do not enter a full address):",savedArea);if(value&&value.trim()){const clean=value.trim().slice(0,70);areaDisplay.textContent=clean;areaNote.textContent="Saved on this device · serviceability not checked";try{localStorage.setItem("triprasa-shopping-area",clean)}catch(_){}}});
+const areaDialog=$("areaDialog"),areaInput=$("areaInput");
+areaDisplay.addEventListener("click",()=>{areaInput.value=areaDisplay.textContent==="Choose your area"?"":areaDisplay.textContent;areaDialog.showModal();areaInput.focus()});
+$("closeAreaDialog").addEventListener("click",()=>areaDialog.close());
+$("cancelArea").addEventListener("click",()=>areaDialog.close());
+areaDialog.addEventListener("click",e=>{if(e.target===areaDialog)areaDialog.close()});
+$("areaForm").addEventListener("submit",e=>{e.preventDefault();const clean=areaInput.value.trim().replace(/\\s+/g," ").slice(0,70);if(!clean){areaInput.focus();return}areaDisplay.textContent=clean;try{localStorage.setItem("triprasa-shopping-area",clean);areaNote.textContent="Saved on this device · serviceability not checked"}catch(_){areaNote.textContent="Selected for this visit · not saved"}areaDialog.close()});
 // Graceful image fallback for the editorial hero when a remote image is unavailable.
 document.addEventListener("error",event=>{const img=event.target;if(!(img instanceof HTMLImageElement)||!img.closest(".qc-hero-art"))return;const frame=img.closest(".qc-hero-art");img.hidden=true;frame.classList.add("image-fallback");frame.setAttribute("role","img");frame.setAttribute("aria-label","Triprasa local discovery artwork");},{capture:true});
 initialiseLocalDB();render();
